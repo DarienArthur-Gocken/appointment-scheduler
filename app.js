@@ -1,5 +1,4 @@
-// Get the express package 
-const express = require('express');
+import express from 'express';
 
 // Instantiate an express (web) app
 const app = express();
@@ -7,12 +6,13 @@ const app = express();
 // Define a port number for the app to listen on
 const PORT = 3004;
 
+app.use(express.static('public'));
+
 app.use(express.urlencoded({ extended: false }));
 
-app.set('view engine', 'ejs');
-
 app.get('/', (req, res) => {
-	console.log("Hello, world - server!");
+
+    res.sendFile(`${import.meta.dirname}/views/home.html`);
 
 });
 
